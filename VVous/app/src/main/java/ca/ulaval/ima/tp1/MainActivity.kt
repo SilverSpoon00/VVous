@@ -5,7 +5,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,15 +21,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import ca.ulaval.ima.tp1.ui.theme.TP1Theme
 import java.time.LocalDate
-import androidx.core.net.toUri
 
 class MainActivity : ComponentActivity() {
 
     val urlToLoadDepartment =  "https://www.fsg.ulaval.ca/departements/departement-dinformatique-et-de-genie-logiciel"
+    val urlToLoadUlaval = "https://www.google.com/maps/place/Universit%C3%A9+Laval/@46.7817463,-71.2747424,1364m/data=!3m1!1e3!4m14!1m7!3m6!1s0x4cb896c469ff32f9:0x15feb853bd2f8247!2sUniversit%C3%A9+Laval!8m2!3d46.7817463!4d-71.2747424!16zL20vMDF6aDNf!3m5!1s0x4cb896c469ff32f9:0x15feb853bd2f8247!8m2!3d46.7817463!4d-71.2747424!16zL20vMDF6aDNf?entry=ttu&g_ep=EgoyMDI2MDIxNy4wIKXMDSoASAFQAw%3D%3D"
     val myProfile = Profile(
         name = "Gauthier",
         firstName = "Anthony",
-        dateOfBirth = LocalDate.of(2000, 11, 9),
+        dateOfBirth = "9 nov 2000",
         idul = "ANGAU123"
     )
 
@@ -55,6 +54,7 @@ class MainActivity : ComponentActivity() {
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             ButtonGLOGEL(urlToLoad = urlToLoadDepartment)
+                            ButtonUniversityLaval(urlToLoadUlaval)
                             ButtonProfile(profile = myProfile)
                         }
                     }
@@ -116,12 +116,30 @@ fun ButtonProfile(profile: Profile){
 
 }
 
+@Composable
+fun ButtonUniversityLaval(urlToLoad : String) {
+    val context = LocalContext.current
+
+    Button(
+        onClick = {
+            val intent = Intent(context, UniversityMapActivity::class.java)
+            intent.putExtra("url", urlToLoad)
+            context.startActivity(intent)
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 16.dp)
+    ) {
+        Text(text = "Université Laval")
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 fun ProfilePreview() {
     TP1Theme {
         ProfileContent(
-            Profile("Gauthier", "Anthony", LocalDate.of(2000, 11, 9), "ANGAU123")
+            Profile("Gauthier", "Anthony", "(2000, 11, 9)", "ANGAU123")
         )
     }
 }

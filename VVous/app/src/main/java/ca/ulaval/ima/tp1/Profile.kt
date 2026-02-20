@@ -8,6 +8,6 @@ import java.time.LocalDate
 data class Profile(
     val name: String,
     val firstName: String,
-    val dateOfBirth: LocalDate,
+    val dateOfBirth: String,
     val idul: String
 ) : Parcelable

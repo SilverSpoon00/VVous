@@ -15,11 +15,19 @@ class ProfileActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val profile = intent.getParcelableExtra("profile", Profile::class.java)!!
+        val profile: Profile? =
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                intent.getParcelableExtra("profile", Profile::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                intent.getParcelableExtra("profile")
+            }
 
-        setContent {
-            ProfileDetailContent(profile)
-        }
+        profile?.let {
+            setContent {
+                ProfileDetailContent(it)
+            }
+        } ?: finish()
     }
 }
 
